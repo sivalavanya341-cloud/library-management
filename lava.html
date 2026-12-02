@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6fc;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            background-color: #234a75;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #234a75;
+            border-bottom: 2px solid #234a75;
+            padding-bottom: 8px;
+        }
+
+        form, .section {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        input[type="text"] {
+            width: 250px;
+        }
+
+        input[type="submit"],
+        input[type="reset"],
+        button {
+            background-color: #234a75;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover,
+        input[type="reset"]:hover,
+        button:hover {
+            background-color: #387bb5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th {
+            background-color: #234a75;
+            color: white;
+        }
+
+        th, td {
+            border: 1px solid #aaa;
+            padding: 12px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #eaf1f8;
+        }
+
+        .message {
+            color: green;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            input[type="text"] {
+                width: 90%;
+            }
+
+            table {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Library Management System</h1>
+
+    <div class="section">
+        <h2>Add Book Details</h2>
+
+        <form id="bookForm">
+            Book Name:
+            <input type="text" id="bookName"
+                   placeholder="Enter Book Name" required>
+            <br><br>
+
+            Author Name:
+            <input type="text" id="authorName"
+                   placeholder="Enter Author Name" required>
+            <br><br>
+
+            Book ID:
+            <input type="text" id="bookId"
+                   placeholder="Enter Book ID" required>
+            <br><br>
+
+            Category:
+            <input type="text" id="category"
+                   placeholder="Enter Category" required>
+            <br><br>
+
+            <input type="submit" value="Add Book">
+            <input type="reset" value="Clear">
+        </form>
+    </div>
+
+    <div class="section">
+        <h2>Book Details</h2>
+
+        <table id="bookTable">
+            <tr>
+                <th>Book ID</th>
+                <th>Book Name</th>
+                <th>Author Name</th>
+                <th>Category</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Java Programming</td>
+                <td>James</td>
+                <td>Programming</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Python</td>
+                <td>John</td>
+                <td>Computer</td>
+                <td>Available</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Issue Book</h2>
+
+        Student Name:
+        <input type="text" id="studentName"
+               placeholder="Enter Student Name">
+
+        <br><br>
+
+        Book ID:
+        <input type="text" id="issueId"
+               placeholder="Enter Book ID">
+
+        <br><br>
+
+        <button onclick="issueBook()">Issue Book</button>
+    </div>
+
+    <div class="section">
+        <h2>Return Book</h2>
+
+        Book ID:
+        <input type="text" id="returnId"
+               placeholder="Enter Book ID">
+
+        <br><br>
+
+        <button onclick="returnBook()">Return Book</button>
+    </div>
+
+    <p id="message" class="message"></p>
+
+    <script>
+
+        // Add Book Function
+        document.getElementById("bookForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("bookName").value.trim();
+            let author = document.getElementById("authorName").value.trim();
+            let id = document.getElementById("bookId").value.trim();
+            let category = document.getElementById("category").value.trim();
+
+            let table = document.getElementById("bookTable");
+
+            // Check duplicate Book ID
+            for (let i = 1; i < table.rows.length; i++) {
+                if (table.rows[i].cells[0].textContent === id) {
+                    alert("Book ID already exists!");
+                    return;
+                }
+            }
+
+            let row = table.insertRow();
+
+            row.insertCell(0).textContent = id;
+            row.insertCell(1).textContent = name;
+            row.insertCell(2).textContent = author;
+            row.insertCell(3).textContent = category;
+            row.insertCell(4).textContent = "Available";
+
+            alert("Book Added Successfully!");
+
+            document.getElementById("bookForm").reset();
+        });
+
+
+        // Issue Book Function
+        function issueBook() {
+
+            let student = document.getElementById("studentName").value.trim();
+            let id = document.getElementById("issueId").value.trim();
+
+            if (student === "" || id === "") {
+                alert("Please enter Student Name and Book ID!");
+                return;
+            }
+
+            let table = document.getElementById("bookTable");
+
+            for (let i = 1; i < table.rows.length; i++) {
+
+                if (table.rows[i].cells[0].textContent === id) {
+
+                    if (table.rows[i].cells[4].textContent === "Issued") {
+                        alert("Book is already issued!");
+                        return;
+                    }
+
+                    table.rows[i].cells[4].textContent = "Issued";
+
+                    alert("Book Issued Successfully to " + student);
+
+                    document.getElementById("studentName").value = "";
+                    document.getElementById("issueId").value = "";
+
+                    return;
+                }
+            }
+
+            alert("Book ID Not Found!");
+        }
+
+
+        // Return Book Function
+        function returnBook() {
+
+            let id = document.getElementById("returnId").value.trim();
+
+            if (id === "") {
+                alert("Please enter Book ID!");
+                return;
+            }
+
+            let table = document.getElementById("bookTable");
+
+            for (let i = 1; i < table.rows.length; i++) {
+
+                if (table.rows[i].cells[0].textContent === id) {
+
+                    if (table.rows[i].cells[4].textContent === "Available") {
+                        alert("This book has not been issued!");
+                        return;
+                    }
+
+                    table.rows[i].cells[4].textContent = "Available";
+
+                    alert("Book Returned Successfully!");
+
+                    document.getElementById("returnId").value = "";
+
+                    return;
+                }
+            }
+
+            alert("Book ID Not Found!");
+        }
+
+    </script>
+
+</body>
+</html>
